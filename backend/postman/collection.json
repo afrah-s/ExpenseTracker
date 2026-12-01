@@ -1,0 +1,211 @@
+{
+  "info": {
+    "name": "Spendtracker REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Auth - Signup",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/auth/signup",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Student Alex\",\n  \"email\": \"alex@college.edu\",\n  \"password\": \"SecretPass123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"alex@college.edu\",\n  \"password\": \"SecretPass123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Users - Get Profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/users/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Categories - List Presets & Custom",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/categories",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Expenses - Log Expense",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/expenses",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"categoryId\": \"{{categoryId}}\",\n  \"amount\": 25000,\n  \"currency\": \"INR\",\n  \"description\": \"Mess lunch and snacks\",\n  \"paymentMethod\": \"upi\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Analytics - Summary",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/analytics/summary",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Analytics - Run-rate Forecast",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/analytics/prediction",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Export - CSV Download",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/export?format=csv",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Wallet - Get selected month",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/wallet?month=2026-12"
+      }
+    },
+    {
+      "name": "Wallet - Finalize month",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/wallet/finalize",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"month\": \"2026-12\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Wallet - Reopen month (explicit confirmation)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/wallet/reopen",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"month\": \"2026-12\",\n  \"confirm\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Wallet - Set savings goal",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/wallet/savings-goal",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"month\": \"2026-12\",\n  \"amount\": 500000\n}"
+        }
+      }
+    }
+  ]
+}

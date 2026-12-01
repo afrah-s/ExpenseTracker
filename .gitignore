@@ -1,0 +1,12 @@
+node_modules/
+dist/
+**/dist/
+.idea/
+**/.idea/
+android/.gradle/
+android/app/build/
+**/build/
+.env
+.env.*
+!.env.example
+*.log

@@ -1,0 +1,9 @@
+{
+  "name": "expense-tracker",
+  "dependencies": {
+    "@capacitor/core": "^8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3"
+  }
+}
