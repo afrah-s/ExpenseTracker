@@ -4,7 +4,7 @@
 
 A personal expense-tracking application to help users record spending, manage wallet funds, and track savings in one place.
 
-> **Status:** In active development  
+> **Status:** developed 
 > **Project started:** September 2026
 
 ## Overview
@@ -113,4 +113,4 @@ Before submitting changes, verify the main flows, including creating, editing, a
 
 ---
 
-This project is a work in progress. Feedback and suggestions are welcome.
+Feedback and suggestions are welcome.
