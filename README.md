@@ -1,4 +1,5 @@
-
+## Live Demo
+[Open Expense Tracker](https://expense-tracker-cifb.onrender.com)
 # ExpenseTracker
 
 A personal expense-tracking application to help users record spending, manage wallet funds, and track savings in one place.
